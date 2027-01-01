@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morasa Ram Charan | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <header>
+      <!-- PHOTO: keep your picture next to this file, named photo.jpg -->
+      <img class="photo" src="wooper.webp" alt="Morasa Ram Charan">
+      <h1>Morasa Ram Charan</h1>
+      <p>B.Tech CSE student at IIITDM Jabalpur</p>
+      <p class="badge">Looking for an internship</p>
+    </header>
+
+    <section id="about">
+      <div class="card">
+        <h2>About Me</h2>
+        <p>I am a Computer Science student who enjoys learning new languages so I can communicate and connect with new people. I am looking for an internship where I can learn, build things and grow.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="card">
+        <h2>Education</h2>
+        <p><strong>B.Tech, Computer Science and Engineering</strong></p>
+        <p>IIITDM Jabalpur, expected graduation 2029</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="card">
+        <h2>Skills</h2>
+        <ul class="skills">
+          <li>C++</li>
+          <li>Java</li>
+          <li>HTML</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:ramcharanmorasa@gmail.com">ramcharanmorasa@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/morasaramcharan-dotcom">github.com/morasaramcharan-dotcom</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2027 Morasa Ram Charan</footer>
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('section');
+    let clicked = null;
+
+    function underline() {
+      let current = 'about';
+      sections.forEach(s => {
+        if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id;
+      });
+      // At the very bottom, the last section may never reach the top
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 5) current = 'contact';
+      if (clicked) current = clicked;
+      links.forEach(a => a.classList.toggle('active', a.hash === '#' + current));
+    }
+
+    // A clicked menu item stays underlined until you scroll yourself
+    links.forEach(a => a.addEventListener('click', () => { clicked = a.hash.slice(1); underline(); }));
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(type =>
+      window.addEventListener(type, e => { if (!e.target.closest || !e.target.closest('nav')) clicked = null; }, { passive: true }));
+
+    window.addEventListener('scroll', underline);
+    window.addEventListener('resize', underline);
+    underline();
+  </script>
+</body>
+</html>

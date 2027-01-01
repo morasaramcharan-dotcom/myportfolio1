@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #000; color: #fff; font-family: 'Poppins', system-ui, Arial, sans-serif; line-height: 1.7; }
+a { color: #fff; overflow-wrap: anywhere; }
+
+/* Menu that stays at the top */
+nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; gap: clamp(14px, 5vw, 44px);
+  padding: 14px 10px; background: rgba(0,0,0,.85); backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+nav a { position: relative; text-decoration: none; padding: 6px 0; font-size: .95rem; }
+nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, #00e5ff, #b14cff); transform: scaleX(0); transition: transform .3s; }
+nav a:hover::after, nav a.active::after { transform: scaleX(1); }
+
+main { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header { text-align: center; padding: 70px 0 60px; animation: rise 1s ease both; }
+.photo { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid #000;
+  box-shadow: 0 0 0 3px #00e5ff, 0 0 40px #b14cff; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); margin-top: 22px;
+  background: linear-gradient(90deg, #fff, #00e5ff, #b14cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.badge { display: inline-block; margin-top: 18px; padding: 8px 22px; border: 1px solid #00e5ff; border-radius: 30px; box-shadow: 0 0 14px rgba(0,229,255,.4); }
+
+section { scroll-margin-top: 80px; padding: 24px 0; }
+.card { background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 18px; padding: 28px; transition: .3s; }
+.card:hover { transform: translateY(-5px); border-color: #b14cff; box-shadow: 0 10px 30px rgba(177,76,255,.25); }
+h2 { font-size: 1.6rem; margin-bottom: 14px; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; }
+.skills li { border: 1px solid #fff; border-radius: 30px; padding: 8px 24px; transition: .25s; }
+.skills li:hover { background: #fff; color: #000; }
+
+footer { text-align: center; padding: 24px; border-top: 1px solid #222; margin-top: 30px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
